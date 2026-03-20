@@ -55,8 +55,8 @@
       "id": "US-008",
       "title": "Cron job: global_thresholds percentile calculator",
       "description": "Create supabase/functions/calculateThresholds/index.ts. Uses PostgreSQL percentile_cont() to calculate the 50th, 85th, and 98th percentile view_count from the entire cards_pool. Updates the global_thresholds table with new cutoff values for N/R/SR/UR. After updating thresholds, recalculate and update rarity_tier for every row in cards_pool where the tier has changed. Schedule via Supabase Cron to run weekly (every Sunday at 00:00 UTC). Write a test that mocks the DB and verifies percentile math is correct.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-009",
