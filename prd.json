@@ -139,8 +139,8 @@
       "id": "US-020",
       "title": "Evolution sequence (global cascade animation)",
       "description": "On app launch, query Supabase for any cards in user_collection where the underlying cards_pool row was updated (last_updated_at > user last_seen_at). If updates exist, trigger the Evolution Sequence: full-screen overlay with each affected card. Reanimated wipe animation sweeps across the card face, morphing the rarity background color to the new tier, stat numbers tick rapidly up or down to new values. User taps through each evolved card. After viewing all, update user last_seen_at. Handle both upgrades (viral hit) and downgrades (market bomb) gracefully.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-021",
