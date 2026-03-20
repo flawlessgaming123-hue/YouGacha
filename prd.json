@@ -1,39 +1,151 @@
 {
-  "project": "arbitrage-bot",
+  "project": "yougacha",
   "version": "0.1.0",
   "stories": [
     {
       "id": "US-001",
-      "title": "Fetch live prices from Polymarket and Kalshi APIs",
-      "description": "Create async price fetchers for both markets. Store normalized prices in Postgres via MCP. Include retry logic and rate limiting.",
-      "status": "todo",
-      "passes": false
+      "title": "Expo project initialization",
+      "description": "Bootstrap the Expo Managed Workflow project with TypeScript, Expo Router, Zustand, and React Query. Configure tsconfig with strict mode. Set up prettier + eslint (expo preset). Create the folder structure: src/app/(tabs)/, src/components/, src/hooks/, src/stores/, src/lib/, supabase/functions/. Add placeholder index screens for all 5 tabs (index, collection, market, battle, discover).",
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-002",
-      "title": "Build arbitrage scanner that detects >0.5% spreads",
-      "description": "Compare equivalent contracts across markets. Calculate net spread after estimated fees. Rank by profit potential. Output scan reports to reports/ directory.",
+      "title": "Supabase schema setup",
+      "description": "Write a SQL migration file at supabase/migrations/001_initial_schema.sql that creates all 6 tables: users, cards_pool, user_collection, marketplace_listings, p2p_trades, global_thresholds. Include proper indexes (e.g. idx on user_collection.user_id, cards_pool.rarity_tier, marketplace_listings.created_at). Enable Row-Level Security on all tables. Add RLS policies: users can only read/write their own rows in user_collection and marketplace_listings.",
       "status": "todo",
       "passes": false
     },
     {
       "id": "US-003",
-      "title": "Implement risk manager with 2% portfolio cap",
-      "description": "Validate every proposed trade against portfolio risk limits. Simulate worst-case loss. Block trades that violate the 2% single-position cap. Log all decisions to risk.log.",
+      "title": "Cold-start seed script",
+      "description": "Write scripts/seed-cards-pool.ts — a one-off Node.js/TypeScript script that searches for 10,000 diverse YouTube videos using a list of dictionary words (at least 200 search terms covering varied categories: gaming, music, education, vintage, news). For each video, calculate initial ATK/DEF/BST and rarity_tier using the PRNG formula seeded by video_id. Batch insert into cards_pool via Supabase service role client. Include rate limiting to avoid YouTube API quota exhaustion. Script must be idempotent (upsert on video_id).",
       "status": "todo",
       "passes": false
     },
     {
       "id": "US-004",
-      "title": "Wire up Telegram notifications for high-edge alerts",
-      "description": "When scanner finds >1% edge, send formatted alert via Telegram MCP server. Include market names, spread %, and recommended position size.",
+      "title": "Edge Function: mintCard",
+      "description": "Create supabase/functions/mintCard/index.ts. Accepts { youtube_url, user_id }. Validates it's a real YouTube URL, extracts video_id. Calls YouTube Data API v3 to fetch snippet + statistics. CRITICAL: reject if engagement ratio is suspicious (views > 100k AND comments === 0, or likes < 10). If valid and not in cards_pool, calculate stats (BST seeded by video_id, ATK/DEF split from like/comment ratios), insert into cards_pool, and award user the card in user_collection with is_first_edition=true. Deduct 1 discovery_ticket from user. If already in pool, award a standard copy (no first-edition).",
       "status": "todo",
       "passes": false
     },
     {
       "id": "US-005",
-      "title": "End-to-end paper trading simulation",
-      "description": "Run the full pipeline: fetch prices -> scan -> risk check -> simulated execution. Track P&L in a local SQLite ledger. Print summary report.",
+      "title": "Edge Function: pullPack",
+      "description": "Create supabase/functions/pullPack/index.ts. Accepts { user_id, banner_type }. Validates user has daily_packs > 0, deducts 1. Rolls RNG for 10 cards: each card rolls a rarity tier using banner-weighted probabilities (standard: 50% N, 30% R, 15% SR, 4% UR, 1% LM). For each rarity, SELECT a random matching video from cards_pool filtered by banner category if applicable. Inserts 10 rows into user_collection. Sorts result by rarity ascending (rarest last — the Pokemon trick). Returns the 10 card objects.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-006",
+      "title": "Edge Function: appraiseCard",
+      "description": "Create supabase/functions/appraiseCard/index.ts. Accepts { collection_id, user_id }. Deducts appraisal cost (configurable: coins or marks payment). Calls YouTube Data API v3 for the card's video_id. If YouTube returns 404/private: update cards_pool to rarity_tier='LM' (Lost Media) — this cascades to ALL owners. If valid: update view_count, recalculate stats against current global_thresholds, update cards_pool. The cascade: any user who owns that video_id will see updated stats on next app load. Log appraisal event.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-007",
+      "title": "Edge Function: handleBattle",
+      "description": "Create supabase/functions/handleBattle/index.ts. Manages the Algorithm Clash PvP flow. Accepts { player_id, opponent_id, round_cards } where each player submits their 5-card deck. For each of 5 rounds: server randomly selects a win condition (Category Jitsu, The Time Machine, The Viral Race, The Ratio Check). Evaluates both played cards against the condition. Awards round win. Determines best-of-5 winner. Updates elo_rating for both players (standard Elo delta formula). Returns full battle log with per-round breakdown. All logic server-side — client never determines winner.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-008",
+      "title": "Cron job: global_thresholds percentile calculator",
+      "description": "Create supabase/functions/calculateThresholds/index.ts. Uses PostgreSQL percentile_cont() to calculate the 50th, 85th, and 98th percentile view_count from the entire cards_pool. Updates the global_thresholds table with new cutoff values for N/R/SR/UR. After updating thresholds, recalculate and update rarity_tier for every row in cards_pool where the tier has changed. Schedule via Supabase Cron to run weekly (every Sunday at 00:00 UTC). Write a test that mocks the DB and verifies percentile math is correct.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-009",
+      "title": "Auth flow (sign up / sign in)",
+      "description": "Build src/app/(auth)/sign-in.tsx and sign-up.tsx using Supabase Auth (email+password). On successful signup, create a row in the users table with default values (10 daily_packs, 3 discovery_tickets, 500 coins). Store session in Zustand auth store. Expo Router redirect: unauthenticated users to /sign-in, authenticated to /(tabs)/. Add a Supabase client singleton at src/lib/supabase.ts using EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-010",
+      "title": "Gacha Hub screen (banners + pack opening)",
+      "description": "Build src/app/(tabs)/index.tsx — the Gacha Hub. Horizontal FlatList of banner cards (Standard, Gaming, Vintage, Music) with distinct artwork/color schemes. Each banner shows available pack count and pull rates. Open Pack button: if daily_packs > 0, calls pullPack edge function, navigates to /pack-opening with the returned card array. While awaiting response, animate the pack shaking (Reanimated shake loop). Show pack count badge. Show a No packs remaining state with time-to-reset countdown.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-011",
+      "title": "Pack opening sequence (the Pokemon stack flow)",
+      "description": "Build src/app/pack-opening.tsx — the full pack reveal experience. Renders 10 cards as a 3D-style face-down deck (Reanimated). User taps top card: flip animation (Y-axis rotation). On flip: show thumbnail_url image, after 500ms hot-swap to react-native-youtube-iframe (muted autoplay) — unmount previous iframe on swipe. User swipes card off-screen (Tinder-style gesture). Final card (card 10, the rarest): pulse aura effect with rarity-tier color before flip. Heavy haptics on SR/UR reveal, light on N/R. Implement Skip All button that reveals all cards instantly.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-012",
+      "title": "Collection grid",
+      "description": "Build src/app/(tabs)/collection.tsx. FlashList grid (2 columns) of user's cards from user_collection joined with cards_pool data. Each card cell shows thumbnail, rarity badge, ATK/DEF, foil shimmer if is_foil=true, 1st Edition crown if is_first_edition=true. Sort/filter bar: by Rarity, Views, ATK, DEF, Acquired Date. Tapping a card opens the Card Detail Modal. Implement search by video title. Paginate with cursor-based pagination (20 cards per page, load more on scroll end).",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-013",
+      "title": "Card Detail modal",
+      "description": "Build src/components/CardDetailModal.tsx. Bottom sheet modal. Content: react-native-youtube-iframe player, video title, channel name, view count, ATK/DEF stats bar, rarity tier badge, upload date, category, 1st Edition badge, foil holographic shimmer overlay. Action buttons: List on Market, Initiate P2P Trade, Burn for Coins (confirm dialog), Merge into Foil (only shows if user has 5 identical standard copies), Appraise/Re-Mint (shows cost). Each action calls the relevant edge function or navigates to the relevant screen.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-014",
+      "title": "Global Marketplace",
+      "description": "Build src/app/(tabs)/market.tsx. Two tabs: Market and My Listings. Market tab: paginated live feed of marketplace_listings (newest first, filterable by rarity/category/price). Each listing shows card thumbnail, seller username, price in coins, rarity. Buy button: calls Supabase RPC that does SELECT FOR UPDATE on the listing row (row-level lock), transfers coins, moves card to buyer's user_collection, deletes listing — all in a single transaction. Handle race condition: if listing already purchased, show Sold error. My listings tab: user's active listings with Cancel option.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-015",
+      "title": "P2P Trade Hub",
+      "description": "Add a Trades tab within the market screen. Users can propose a card-for-card swap: select cards from your collection to offer, select opponent's username, view their public collection, select their card to request. Creates a row in p2p_trades. Inbound trade offers shown as notification-style cards: preview both sides of the offer, Accept (atomic swap) or Decline buttons. Accepted trades: atomic transaction transfers both cards simultaneously. Add trade offer count badge to the market tab icon.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-016",
+      "title": "Forge screen (duplicate merging to foils)",
+      "description": "Add Forge section accessible from the collection screen. Detects when user has 5 or more identical standard (non-foil) copies of a video. Shows Forge Available banner. Forge screen: displays the 5 cards being consumed, a forge animation (cards merging with particle effect via Reanimated), result: 1 foil copy with is_foil=true and +10% stat boost applied to calculated_atk and calculated_def. Server validates the merge (must own 5 standard copies), deletes 4 copies, updates 1 to is_foil=true. One-time upgrade — foil cards cannot be forged again.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-017",
+      "title": "Discovery tab (mint new videos)",
+      "description": "Build src/app/(tabs)/discover.tsx. Text input for YouTube URL paste. Calls mintCard edge function on submit. Loading state shows anti-bot validation progress. Success: card reveal animation (single card flip, rarity aura). Shows 1st Edition crown if newly minted. Error states: Video already exists in pool, Bot activity detected rejected, Invalid YouTube URL, Insufficient Discovery Tickets. Discovery Ticket count shown prominently. Recent discoveries feed (live feed of globally minted cards with 1st Edition tags) to drive FOMO.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-018",
+      "title": "PvP Algorithm Clash battle screen",
+      "description": "Build src/app/(tabs)/battle.tsx. Deck builder: select 5 cards from collection for your battle deck. Queue button: enters matchmaking. Matched via a simple queue in Supabase (polling or Realtime subscription). Battle screen: shows both players face-down cards. Server announces win condition for the round (animated reveal). Both players play a card (selection UI). Cards flip simultaneously. Win condition evaluated server-side (handleBattle). Show round winner animation. Best-of-5 match result screen: show Elo delta, winning/losing animations. Foil cards show +10% indicator during stat comparison.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-019",
+      "title": "Daily Missions system",
+      "description": "Add a daily missions panel accessible from the Gacha Hub. 3-tier missions per day: Tier 1 — Open 1 Pack (+2 coins), Tier 2 — Burn 3 Cards (+1 Daily Pack), Tier 3 — Win 1 PvP Match (+1 Discovery Ticket). Missions reset at UTC midnight. Supabase: add daily_missions table tracking user_id, mission_id, completed_at, date. Progress tracked server-side on relevant edge function completions. Completion triggers haptic feedback and coin/pack award animation.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-020",
+      "title": "Evolution sequence (global cascade animation)",
+      "description": "On app launch, query Supabase for any cards in user_collection where the underlying cards_pool row was updated (last_updated_at > user last_seen_at). If updates exist, trigger the Evolution Sequence: full-screen overlay with each affected card. Reanimated wipe animation sweeps across the card face, morphing the rarity background color to the new tier, stat numbers tick rapidly up or down to new values. User taps through each evolved card. After viewing all, update user last_seen_at. Handle both upgrades (viral hit) and downgrades (market bomb) gracefully.",
+      "status": "todo",
+      "passes": false
+    },
+    {
+      "id": "US-021",
+      "title": "Juice pass (haptics, audio, particle FX)",
+      "description": "Full juice pass across the entire app. Haptics: impactAsync light on every button press, card swipe, menu navigation. impactAsync heavy on SR/UR card reveal and Forge completion. notificationAsync success on purchase/trade completion. Audio (expo-av): pack shaking sound, card flip sound, coin transaction chime, triumphant fanfare for UR pulls, glitch sound for Lost Media reveal. Visual FX (Reanimated): confetti particle burst when Foil is forged or UR is pulled. Rarity aura glow on Card Detail modal (animated border pulse). All audio files in assets/sounds/, all configurable via a sound-enabled toggle in settings.",
       "status": "todo",
       "passes": false
     }
