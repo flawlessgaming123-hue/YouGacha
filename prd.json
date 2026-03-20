@@ -83,8 +83,8 @@
       "id": "US-012",
       "title": "Collection grid",
       "description": "Build src/app/(tabs)/collection.tsx. FlashList grid (2 columns) of user's cards from user_collection joined with cards_pool data. Each card cell shows thumbnail, rarity badge, ATK/DEF, foil shimmer if is_foil=true, 1st Edition crown if is_first_edition=true. Sort/filter bar: by Rarity, Views, ATK, DEF, Acquired Date. Tapping a card opens the Card Detail Modal. Implement search by video title. Paginate with cursor-based pagination (20 cards per page, load more on scroll end).",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-013",
