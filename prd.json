@@ -13,8 +13,8 @@
       "id": "US-002",
       "title": "Supabase schema setup",
       "description": "Write a SQL migration file at supabase/migrations/001_initial_schema.sql that creates all 6 tables: users, cards_pool, user_collection, marketplace_listings, p2p_trades, global_thresholds. Include proper indexes (e.g. idx on user_collection.user_id, cards_pool.rarity_tier, marketplace_listings.created_at). Enable Row-Level Security on all tables. Add RLS policies: users can only read/write their own rows in user_collection and marketplace_listings.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-003",
