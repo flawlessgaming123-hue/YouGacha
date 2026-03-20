@@ -22,7 +22,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-import { rollRarity, sortCardsForReveal, BANNER_CONFIGS, BannerType } from '../../../src/lib/gacha.ts';
+import { rollRarity, sortCardsForReveal, BANNER_CONFIGS, BannerType } from '../_shared/gacha.ts';
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────
 
@@ -162,6 +162,7 @@ serve(async (req: Request) => {
     calculated_atk: poolCards[i]?.calculated_atk ?? 0,
     calculated_def: poolCards[i]?.calculated_def ?? 0,
     rarity_tier: poolCards[i]?.rarity_tier ?? 'N',
+    element: poolCards[i]?.element ?? 'VIRAL',
     category_id: poolCards[i]?.category_id ?? null,
     upload_date: poolCards[i]?.upload_date ?? null,
   }));

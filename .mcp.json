@@ -2,10 +2,18 @@
   "mcpServers": {
     "postgres-supabase": {
       "command": "npx",
-      "args": ["-y", "@anthropic-ai/mcp-server-postgres", "${SUPABASE_DB_URL}"],
+      "args": [
+        "-y",
+        "@anthropic-ai/mcp-server-postgres",
+        "${SUPABASE_DB_URL}"
+      ],
       "env": {
         "DATABASE_URL": "${SUPABASE_DB_URL}"
       }
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com"
     }
   }
 }

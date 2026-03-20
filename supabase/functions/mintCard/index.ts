@@ -20,8 +20,8 @@ import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // Shared pure functions — relative path works in Deno
-import { extractVideoId } from '../../../src/lib/youtube-utils.ts';
-import { calculateStats, getRarityTier, isBotSuspected } from '../../../src/lib/card-stats.ts';
+import { extractVideoId } from '../_shared/youtube-utils.ts';
+import { calculateStats, getRarityTier, isBotSuspected } from '../_shared/card-stats.ts';
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────
 
