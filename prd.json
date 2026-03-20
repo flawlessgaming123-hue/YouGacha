@@ -62,8 +62,8 @@
       "id": "US-009",
       "title": "Auth flow (sign up / sign in)",
       "description": "Build src/app/(auth)/sign-in.tsx and sign-up.tsx using Supabase Auth (email+password). On successful signup, create a row in the users table with default values (10 daily_packs, 3 discovery_tickets, 500 coins). Store session in Zustand auth store. Expo Router redirect: unauthenticated users to /sign-in, authenticated to /(tabs)/. Add a Supabase client singleton at src/lib/supabase.ts using EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-010",
