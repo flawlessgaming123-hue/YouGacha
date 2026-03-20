@@ -27,8 +27,8 @@
       "id": "US-004",
       "title": "Edge Function: mintCard",
       "description": "Create supabase/functions/mintCard/index.ts. Accepts { youtube_url, user_id }. Validates it's a real YouTube URL, extracts video_id. Calls YouTube Data API v3 to fetch snippet + statistics. CRITICAL: reject if engagement ratio is suspicious (views > 100k AND comments === 0, or likes < 10). If valid and not in cards_pool, calculate stats (BST seeded by video_id, ATK/DEF split from like/comment ratios), insert into cards_pool, and award user the card in user_collection with is_first_edition=true. Deduct 1 discovery_ticket from user. If already in pool, award a standard copy (no first-edition).",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-005",
