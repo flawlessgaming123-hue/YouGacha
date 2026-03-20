@@ -111,8 +111,8 @@
       "id": "US-016",
       "title": "Forge screen (duplicate merging to foils)",
       "description": "Add Forge section accessible from the collection screen. Detects when user has 5 or more identical standard (non-foil) copies of a video. Shows Forge Available banner. Forge screen: displays the 5 cards being consumed, a forge animation (cards merging with particle effect via Reanimated), result: 1 foil copy with is_foil=true and +10% stat boost applied to calculated_atk and calculated_def. Server validates the merge (must own 5 standard copies), deletes 4 copies, updates 1 to is_foil=true. One-time upgrade — foil cards cannot be forged again.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-017",
