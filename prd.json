@@ -125,8 +125,8 @@
       "id": "US-018",
       "title": "PvP Algorithm Clash battle screen",
       "description": "Build src/app/(tabs)/battle.tsx. Deck builder: select 5 cards from collection for your battle deck. Queue button: enters matchmaking. Matched via a simple queue in Supabase (polling or Realtime subscription). Battle screen: shows both players face-down cards. Server announces win condition for the round (animated reveal). Both players play a card (selection UI). Cards flip simultaneously. Win condition evaluated server-side (handleBattle). Show round winner animation. Best-of-5 match result screen: show Elo delta, winning/losing animations. Foil cards show +10% indicator during stat comparison.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-019",
