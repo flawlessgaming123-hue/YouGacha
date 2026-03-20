@@ -1,18 +1,10 @@
 {
   "mcpServers": {
-    "telegram": {
-      "command": "python",
-      "args": ["-m", "mcp_telegram_server"],
-      "env": {
-        "TELEGRAM_BOT_TOKEN": "${TELEGRAM_BOT_TOKEN}",
-        "TELEGRAM_CHAT_ID": "${TELEGRAM_CHAT_ID}"
-      }
-    },
-    "postgres-prices": {
+    "postgres-supabase": {
       "command": "npx",
-      "args": ["-y", "@anthropic-ai/mcp-server-postgres", "${DATABASE_URL}"],
+      "args": ["-y", "@anthropic-ai/mcp-server-postgres", "${SUPABASE_DB_URL}"],
       "env": {
-        "DATABASE_URL": "${DATABASE_URL}"
+        "DATABASE_URL": "${SUPABASE_DB_URL}"
       }
     }
   }

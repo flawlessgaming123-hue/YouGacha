@@ -1,17 +1,31 @@
-# Secrets
+# Secrets — never commit these
 .env
+.env.local
+.env.*.local
 *.key
 *.pem
 *.secret
 credentials.json
 
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Expo / React Native
+.expo/
 dist/
-*.egg-info/
+web-build/
+expo-env.d.ts
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+*.orig.*
+
+# TypeScript
+*.tsbuildinfo
 
 # IDE
 .vscode/
@@ -24,8 +38,6 @@ Thumbs.db
 # Project
 data/*.json
 !data/.gitkeep
-reports/
-risk.log
 logs/*.json
 logs/cost.csv
 !logs/.gitkeep
