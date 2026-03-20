@@ -20,8 +20,8 @@
       "id": "US-003",
       "title": "Cold-start seed script",
       "description": "Write scripts/seed-cards-pool.ts — a one-off Node.js/TypeScript script that searches for 10,000 diverse YouTube videos using a list of dictionary words (at least 200 search terms covering varied categories: gaming, music, education, vintage, news). For each video, calculate initial ATK/DEF/BST and rarity_tier using the PRNG formula seeded by video_id. Batch insert into cards_pool via Supabase service role client. Include rate limiting to avoid YouTube API quota exhaustion. Script must be idempotent (upsert on video_id).",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-004",
