@@ -76,8 +76,8 @@
       "id": "US-011",
       "title": "Pack opening sequence (the Pokemon stack flow)",
       "description": "Build src/app/pack-opening.tsx — the full pack reveal experience. Renders 10 cards as a 3D-style face-down deck (Reanimated). User taps top card: flip animation (Y-axis rotation). On flip: show thumbnail_url image, after 500ms hot-swap to react-native-youtube-iframe (muted autoplay) — unmount previous iframe on swipe. User swipes card off-screen (Tinder-style gesture). Final card (card 10, the rarest): pulse aura effect with rarity-tier color before flip. Heavy haptics on SR/UR reveal, light on N/R. Implement Skip All button that reveals all cards instantly.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-012",
