@@ -1,4 +1,4 @@
-import { useRef, useCallback } from 'react';
+import { useRef, useCallback, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,8 +7,16 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import BottomSheet, { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import * as Haptics from 'expo-haptics';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -63,12 +71,40 @@ function StatBar({ label, value, max }: { label: string; value: number; max: num
   );
 }
 
+function RarityAura({ color, active }: { color: string; active: boolean }) {
+  const glowOpacity = useSharedValue(0.4);
+
+  useEffect(() => {
+    if (!active) return;
+    glowOpacity.value = withRepeat(
+      withSequence(
+        withTiming(1, { duration: 700 }),
+        withTiming(0.4, { duration: 700 }),
+      ),
+      -1,
+      true,
+    );
+  }, [active, color, glowOpacity]);
+
+  const style = useAnimatedStyle(() => ({
+    borderColor: color,
+    borderWidth: 2,
+    opacity: glowOpacity.value,
+    borderRadius: 10,
+    ...StyleSheet.absoluteFillObject,
+  }));
+
+  if (!active) return null;
+  return <Animated.View style={style} pointerEvents="none" />;
+}
+
 export default function CardDetailModal({ card, onClose, onListOnMarket, onInitiateTrade }: Props) {
   const sheetRef = useRef<BottomSheet>(null);
   const { user } = useAuthStore();
   const queryClient = useQueryClient();
 
   const color = card ? (RARITY_COLORS[card.rarity_tier] ?? '#888') : '#888';
+  const isHighRarity = card ? (card.rarity_tier === 'UR' || card.rarity_tier === 'LM') : false;
 
   const burnMutation = useMutation({
     mutationFn: async (collectionId: string) => {
@@ -182,6 +218,11 @@ export default function CardDetailModal({ card, onClose, onListOnMarket, onIniti
     );
   }
 
+  function withHaptic(fn: () => void) {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => null);
+    fn();
+  }
+
   if (!card) return null;
 
   const bst = card.calculated_atk + card.calculated_def;
@@ -202,8 +243,9 @@ export default function CardDetailModal({ card, onClose, onListOnMarket, onIniti
       handleIndicatorStyle={styles.handle}
     >
       <BottomSheetScrollView contentContainerStyle={styles.content}>
-        {/* Rarity header */}
+        {/* Rarity header with aura glow for UR/LM */}
         <View style={[styles.rarityHeader, { backgroundColor: color + '22', borderColor: color }]}>
+          <RarityAura color={color} active={isHighRarity} />
           <View style={[styles.rarityPill, { backgroundColor: color }]}>
             <Text style={styles.rarityPillText}>{card.rarity_tier}</Text>
           </View>
@@ -252,21 +294,21 @@ export default function CardDetailModal({ card, onClose, onListOnMarket, onIniti
         <View style={styles.actions}>
           <TouchableOpacity
             style={styles.actionBtn}
-            onPress={() => onListOnMarket?.(card)}
+            onPress={() => withHaptic(() => onListOnMarket?.(card))}
           >
             <Text style={styles.actionBtnText}>List on Market</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.actionBtn}
-            onPress={() => onInitiateTrade?.(card)}
+            onPress={() => withHaptic(() => onInitiateTrade?.(card))}
           >
             <Text style={styles.actionBtnText}>P2P Trade</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={[styles.actionBtn, styles.actionBtnDanger]}
-            onPress={handleBurn}
+            onPress={() => withHaptic(handleBurn)}
           >
             <Text style={[styles.actionBtnText, styles.actionBtnTextDanger]}>
               Burn (+{burnValue} coins)
@@ -276,7 +318,7 @@ export default function CardDetailModal({ card, onClose, onListOnMarket, onIniti
           {canForge && (
             <TouchableOpacity
               style={[styles.actionBtn, styles.actionBtnForge]}
-              onPress={handleForge}
+              onPress={() => withHaptic(handleForge)}
             >
               <Text style={[styles.actionBtnText, { color: '#000' }]}>
                 Merge into Foil (5 copies)
@@ -287,7 +329,7 @@ export default function CardDetailModal({ card, onClose, onListOnMarket, onIniti
           {card.rarity_tier !== 'LM' && (
             <TouchableOpacity
               style={styles.actionBtn}
-              onPress={handleAppraise}
+              onPress={() => withHaptic(handleAppraise)}
             >
               <Text style={styles.actionBtnText}>Appraise / Re-Mint (500 coins)</Text>
             </TouchableOpacity>

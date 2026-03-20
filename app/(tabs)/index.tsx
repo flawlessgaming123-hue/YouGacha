@@ -20,6 +20,7 @@ import Animated, {
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
+import { useGameAudio } from '@/hooks/useGameAudio';
 import type { BannerType } from '@/lib/gacha';
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
@@ -159,6 +160,7 @@ export default function GachaHubScreen() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [activePullBanner, setActivePullBanner] = useState<BannerType | null>(null);
+  const audio = useGameAudio();
 
   const { data: userData } = useQuery({
     queryKey: ['user', user?.id],
@@ -203,12 +205,18 @@ export default function GachaHubScreen() {
 
   function handlePull(bannerType: BannerType) {
     setActivePullBanner(bannerType);
+    audio.playPackShake();
     pullMutation.mutate(bannerType);
   }
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.header}>Gacha Hub</Text>
+      <View style={styles.topRow}>
+        <Text style={styles.header}>Gacha Hub</Text>
+        <TouchableOpacity onPress={() => router.push('/settings')} style={styles.settingsBtn}>
+          <Text style={styles.settingsIcon}>⚙</Text>
+        </TouchableOpacity>
+      </View>
       <Text style={styles.subheader}>{packCount} packs available</Text>
 
       <FlatList
@@ -234,6 +242,12 @@ export default function GachaHubScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0a0a0f' },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingRight: 20,
+  },
   header: {
     color: '#f5c542',
     fontSize: 28,
@@ -241,6 +255,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 8,
   },
+  settingsBtn: { paddingTop: 8 },
+  settingsIcon: { color: '#888', fontSize: 22 },
   subheader: {
     color: '#666',
     fontSize: 13,

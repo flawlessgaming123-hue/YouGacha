@@ -27,6 +27,7 @@ import * as Haptics from 'expo-haptics';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
+import ConfettiBurst from '@/components/ConfettiBurst';
 
 const RARITY_COLORS: Record<string, string> = {
   N: '#888', R: '#3b82f6', SR: '#8b5cf6', UR: '#f59e0b', LM: '#ef4444',
@@ -39,6 +40,7 @@ export default function ForgeScreen() {
   const queryClient = useQueryClient();
 
   const [phase, setPhase] = useState<'preview' | 'forging' | 'done'>('preview');
+  const [showConfetti, setShowConfetti] = useState(false);
 
   // Merge animation: 5 card icons converge to center
   const cardOffsets = [
@@ -106,6 +108,7 @@ export default function ForgeScreen() {
     setTimeout(() => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
       setPhase('done');
+      setShowConfetti(true);
     }, 1600);
   }
 
@@ -146,6 +149,10 @@ export default function ForgeScreen() {
             <Text style={styles.doneBtnText}>View Collection</Text>
           </TouchableOpacity>
         </View>
+
+        {showConfetti && (
+          <ConfettiBurst onDone={() => setShowConfetti(false)} />
+        )}
       </SafeAreaView>
     );
   }

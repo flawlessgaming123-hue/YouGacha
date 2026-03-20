@@ -146,8 +146,8 @@
       "id": "US-021",
       "title": "Juice pass (haptics, audio, particle FX)",
       "description": "Full juice pass across the entire app. Haptics: impactAsync light on every button press, card swipe, menu navigation. impactAsync heavy on SR/UR card reveal and Forge completion. notificationAsync success on purchase/trade completion. Audio (expo-av): pack shaking sound, card flip sound, coin transaction chime, triumphant fanfare for UR pulls, glitch sound for Lost Media reveal. Visual FX (Reanimated): confetti particle burst when Foil is forged or UR is pulled. Rarity aura glow on Card Detail modal (animated border pulse). All audio files in assets/sounds/, all configurable via a sound-enabled toggle in settings.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     }
   ],
   "completion_criteria": "All stories have passes=true and tests pass",

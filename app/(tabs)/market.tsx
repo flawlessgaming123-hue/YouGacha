@@ -14,6 +14,7 @@ import { FlashList } from '@shopify/flash-list';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/stores/authStore';
+import { useGameAudio } from '@/hooks/useGameAudio';
 
 const PAGE_SIZE = 20;
 
@@ -87,6 +88,7 @@ export default function MarketScreen() {
   const [tab, setTab] = useState<MarketTab>('market');
   const [rarityFilter, setRarityFilter] = useState<RarityFilter>('ALL');
   const queryClient = useQueryClient();
+  const audio = useGameAudio();
 
   // ── Market feed ────────────────────────────────────────────────────────
   const {
@@ -199,6 +201,7 @@ export default function MarketScreen() {
       queryClient.invalidateQueries({ queryKey: ['market'] });
       queryClient.invalidateQueries({ queryKey: ['user', user?.id] });
       queryClient.invalidateQueries({ queryKey: ['collection', user?.id] });
+      audio.playCoinChime();
       Alert.alert('Purchased!', 'Card added to your collection.');
     },
     onError: (e: Error) => {

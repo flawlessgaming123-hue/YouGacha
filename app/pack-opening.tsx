@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import {
   View,
   Text,
@@ -21,6 +21,8 @@ import Animated, {
   runOnJS,
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
+import ConfettiBurst from '@/components/ConfettiBurst';
+import { useGameAudio } from '@/hooks/useGameAudio';
 
 const { width: W, height: H } = Dimensions.get('window');
 
@@ -47,10 +49,12 @@ function FlipCard({
   card,
   isLast,
   onSwipedAway,
+  onFlipped,
 }: {
   card: CardItem;
   isLast: boolean;
   onSwipedAway: () => void;
+  onFlipped?: (rarity: string) => void;
 }) {
   const [flipped, setFlipped] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
@@ -114,6 +118,7 @@ function FlipCard({
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
 
+    onFlipped?.(rarity);
     if (isLast) startPulse();
   }
 
@@ -201,12 +206,24 @@ export default function PackOpeningScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ cards: string }>();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const audio = useGameAudio();
 
   const cards: CardItem[] = params.cards ? (JSON.parse(params.cards) as CardItem[]) : [];
 
   const handleSwipedAway = useCallback(() => {
     setCurrentIndex((prev) => prev + 1);
   }, []);
+
+  function handleFlipped(rarity: string) {
+    audio.playCardFlip();
+    if (rarity === 'UR') {
+      audio.playFanfare();
+      setShowConfetti(true);
+    } else if (rarity === 'LM') {
+      audio.playGlitch();
+    }
+  }
 
   function handleSkipAll() {
     router.back();
@@ -251,7 +268,12 @@ export default function PackOpeningScreen() {
         card={card}
         isLast={currentIndex === cards.length - 1}
         onSwipedAway={handleSwipedAway}
+        onFlipped={handleFlipped}
       />
+
+      {showConfetti && (
+        <ConfettiBurst onDone={() => setShowConfetti(false)} />
+      )}
     </SafeAreaView>
   );
 }
