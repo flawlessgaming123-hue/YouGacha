@@ -118,8 +118,8 @@
       "id": "US-017",
       "title": "Discovery tab (mint new videos)",
       "description": "Build src/app/(tabs)/discover.tsx. Text input for YouTube URL paste. Calls mintCard edge function on submit. Loading state shows anti-bot validation progress. Success: card reveal animation (single card flip, rarity aura). Shows 1st Edition crown if newly minted. Error states: Video already exists in pool, Bot activity detected rejected, Invalid YouTube URL, Insufficient Discovery Tickets. Discovery Ticket count shown prominently. Recent discoveries feed (live feed of globally minted cards with 1st Edition tags) to drive FOMO.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-018",
