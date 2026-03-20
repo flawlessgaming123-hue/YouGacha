@@ -34,8 +34,8 @@
       "id": "US-005",
       "title": "Edge Function: pullPack",
       "description": "Create supabase/functions/pullPack/index.ts. Accepts { user_id, banner_type }. Validates user has daily_packs > 0, deducts 1. Rolls RNG for 10 cards: each card rolls a rarity tier using banner-weighted probabilities (standard: 50% N, 30% R, 15% SR, 4% UR, 1% LM). For each rarity, SELECT a random matching video from cards_pool filtered by banner category if applicable. Inserts 10 rows into user_collection. Sorts result by rarity ascending (rarest last — the Pokemon trick). Returns the 10 card objects.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-006",
