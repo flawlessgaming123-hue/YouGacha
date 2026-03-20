@@ -132,8 +132,8 @@
       "id": "US-019",
       "title": "Daily Missions system",
       "description": "Add a daily missions panel accessible from the Gacha Hub. 3-tier missions per day: Tier 1 — Open 1 Pack (+2 coins), Tier 2 — Burn 3 Cards (+1 Daily Pack), Tier 3 — Win 1 PvP Match (+1 Discovery Ticket). Missions reset at UTC midnight. Supabase: add daily_missions table tracking user_id, mission_id, completed_at, date. Progress tracked server-side on relevant edge function completions. Completion triggers haptic feedback and coin/pack award animation.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-020",
