@@ -104,8 +104,8 @@
       "id": "US-015",
       "title": "P2P Trade Hub",
       "description": "Add a Trades tab within the market screen. Users can propose a card-for-card swap: select cards from your collection to offer, select opponent's username, view their public collection, select their card to request. Creates a row in p2p_trades. Inbound trade offers shown as notification-style cards: preview both sides of the offer, Accept (atomic swap) or Decline buttons. Accepted trades: atomic transaction transfers both cards simultaneously. Add trade offer count badge to the market tab icon.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-016",
