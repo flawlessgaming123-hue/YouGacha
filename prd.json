@@ -90,8 +90,8 @@
       "id": "US-013",
       "title": "Card Detail modal",
       "description": "Build src/components/CardDetailModal.tsx. Bottom sheet modal. Content: react-native-youtube-iframe player, video title, channel name, view count, ATK/DEF stats bar, rarity tier badge, upload date, category, 1st Edition badge, foil holographic shimmer overlay. Action buttons: List on Market, Initiate P2P Trade, Burn for Coins (confirm dialog), Merge into Foil (only shows if user has 5 identical standard copies), Appraise/Re-Mint (shows cost). Each action calls the relevant edge function or navigates to the relevant screen.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-014",
