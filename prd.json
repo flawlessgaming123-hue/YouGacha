@@ -48,8 +48,8 @@
       "id": "US-007",
       "title": "Edge Function: handleBattle",
       "description": "Create supabase/functions/handleBattle/index.ts. Manages the Algorithm Clash PvP flow. Accepts { player_id, opponent_id, round_cards } where each player submits their 5-card deck. For each of 5 rounds: server randomly selects a win condition (Category Jitsu, The Time Machine, The Viral Race, The Ratio Check). Evaluates both played cards against the condition. Awards round win. Determines best-of-5 winner. Updates elo_rating for both players (standard Elo delta formula). Returns full battle log with per-round breakdown. All logic server-side — client never determines winner.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-008",
