@@ -41,8 +41,8 @@
       "id": "US-006",
       "title": "Edge Function: appraiseCard",
       "description": "Create supabase/functions/appraiseCard/index.ts. Accepts { collection_id, user_id }. Deducts appraisal cost (configurable: coins or marks payment). Calls YouTube Data API v3 for the card's video_id. If YouTube returns 404/private: update cards_pool to rarity_tier='LM' (Lost Media) — this cascades to ALL owners. If valid: update view_count, recalculate stats against current global_thresholds, update cards_pool. The cascade: any user who owns that video_id will see updated stats on next app load. Log appraisal event.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-007",
