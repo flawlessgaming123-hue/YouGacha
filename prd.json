@@ -69,8 +69,8 @@
       "id": "US-010",
       "title": "Gacha Hub screen (banners + pack opening)",
       "description": "Build src/app/(tabs)/index.tsx — the Gacha Hub. Horizontal FlatList of banner cards (Standard, Gaming, Vintage, Music) with distinct artwork/color schemes. Each banner shows available pack count and pull rates. Open Pack button: if daily_packs > 0, calls pullPack edge function, navigates to /pack-opening with the returned card array. While awaiting response, animate the pack shaking (Reanimated shake loop). Show pack count badge. Show a No packs remaining state with time-to-reset countdown.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-011",
