@@ -97,8 +97,8 @@
       "id": "US-014",
       "title": "Global Marketplace",
       "description": "Build src/app/(tabs)/market.tsx. Two tabs: Market and My Listings. Market tab: paginated live feed of marketplace_listings (newest first, filterable by rarity/category/price). Each listing shows card thumbnail, seller username, price in coins, rarity. Buy button: calls Supabase RPC that does SELECT FOR UPDATE on the listing row (row-level lock), transfers coins, moves card to buyer's user_collection, deletes listing — all in a single transaction. Handle race condition: if listing already purchased, show Sold error. My listings tab: user's active listings with Cancel option.",
-      "status": "todo",
-      "passes": false
+      "status": "done",
+      "passes": true
     },
     {
       "id": "US-015",
